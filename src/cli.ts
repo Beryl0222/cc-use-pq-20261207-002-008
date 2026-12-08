@@ -34,7 +34,27 @@ function parse(args:string[]):Arguments{
 
 function toWrite(name:Action,value:unknown){
   if (name==='receive') return (value as ReturnType<typeof actions.receive.apply>).snapshot;
+  if (name==='dispute-ingest'||name==='dispute-receive'||name==='dispute-confirm'||name==='dispute-object') {
+    return (value as {desk:unknown}).desk;
+  }
   return value;
+}
+
+const deskStateful=new Set<Action>(['dispute-ingest','dispute-receive','dispute-confirm','dispute-object']);
+
+function outputReceipt(name:Action,result:unknown,publish:{path:string;created:boolean}){
+  if (name==='receive'){
+    return {...publish,review:(result as ReturnType<typeof actions.receive.apply>).receipt};
+  }
+  if (name==='dispute-ingest'){
+    const r=result as {added:unknown[];duplicates:unknown[];rechecks:unknown[];affectedDisputes:string[];untouchedDisputes:string[]};
+    return {...publish,added:r.added.length,duplicates:r.duplicates.length,rechecks:r.rechecks.length,
+      affectedDisputes:r.affectedDisputes,untouchedDisputes:r.untouchedDisputes};
+  }
+  if (deskStateful.has(name)){
+    return {...publish,...(result as {receipt:Record<string,unknown>}).receipt};
+  }
+  return publish;
 }
 
 async function main(args:string[]){
@@ -46,9 +66,8 @@ async function main(args:string[]){
   const files=await inputs(cmd.paths);
   const result=actions[cmd.name].apply(files);
   if (cmd.output){
-    const receipt=await publishJson(cmd.output,toWrite(cmd.name,result));
-    const review=cmd.name==='receive'?(result as ReturnType<typeof actions.receive.apply>).receipt:undefined;
-    process.stdout.write(JSON.stringify({...receipt,review})+'\n');
+    const publish=await publishJson(cmd.output,toWrite(cmd.name,result));
+    process.stdout.write(JSON.stringify(outputReceipt(cmd.name,result,publish))+'\n');
   } else {
     process.stdout.write(JSON.stringify(result,null,2)+'\n');
   }

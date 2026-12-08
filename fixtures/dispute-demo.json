@@ -1,0 +1,138 @@
+{
+  "edition": "dispute-demo-20261208",
+  "intakeDate": "2026-12-08",
+  "districts": [
+    {"id": "mist", "label": "雾岫市", "aliases": ["雾岫"], "parent": null},
+    {"id": "lake", "label": "泽桥区", "aliases": ["泽桥"], "parent": "mist"},
+    {"id": "yard", "label": "泽桥港区", "aliases": ["泽桥港"], "parent": "lake"},
+    {"id": "ridge", "label": "风岭县", "aliases": ["风岭"], "parent": "mist"},
+    {"id": "reed", "label": "白苇镇", "aliases": ["白苇"], "parent": "ridge"}
+  ],
+  "organizations": [
+    {"id": "hrss-mist", "label": "雾岫市人力资源和社会保障局", "aliases": ["市人力资源和社会保障局", "市人社局", "雾岫市人社局", "人社局"], "standing": "authority"},
+    {"id": "wage-council", "label": "雾岫市工资协商联合会", "aliases": ["市工资协商联合会", "工资协商联合会", "联合会"], "standing": "authority"},
+    {"id": "lake-bureau", "label": "泽桥区人力资源和社会保障局", "aliases": ["泽桥区人社局", "区人力资源和社会保障局", "区人社局"], "standing": "authority"},
+    {"id": "lake-desk", "label": "泽桥办事组", "aliases": ["办事组"], "standing": "group"},
+    {"id": "ridge-bureau", "label": "风岭县人力资源和社会保障局", "aliases": ["风岭县人社局", "风岭人社局"], "standing": "authority"},
+    {"id": "adjudicator", "label": "雾岫市工资标准争议裁定组", "aliases": ["市工资标准争议裁定组", "工资标准争议裁定组", "争议裁定组", "裁定组"], "standing": "adjudicator"},
+    {"id": "relay-desk", "label": "雾岫市资料收发组", "aliases": ["资料收发组", "资料组"], "standing": "group"},
+    {"id": "new-office", "label": "雾岫市新区管理办公室", "aliases": ["新区管理办公室", "新区办"], "standing": "authority"}
+  ],
+  "materials": [
+    {
+      "id": "notice-mist-monthly-a",
+      "kind": "notice",
+      "authority": "雾岫市人力资源和社会保障局",
+      "published": "2026-05-20",
+      "received": "2026-05-22",
+      "area": "mist",
+      "text": "一、雾岫市自2026年6月1日起正式施行\n月最低工资调整为2,200元/月。"
+    },
+    {
+      "id": "notice-mist-monthly-b",
+      "kind": "notice",
+      "authority": "雾岫市工资协商联合会",
+      "published": "2026-05-21",
+      "received": "2026-05-22",
+      "area": "mist",
+      "text": "一、雾岫市自2026年6月1日起正式施行\n月最低工资调整为2,260元/月。"
+    },
+    {
+      "id": "joint-mist-monthly",
+      "kind": "joint-release",
+      "authority": "雾岫市人力资源和社会保障局、雾岫市工资协商联合会",
+      "published": "2026-06-05",
+      "received": "2026-06-06",
+      "text": "联合发布说明\n雾岫市人力资源和社会保障局与雾岫市工资协商联合会联合签发本说明。\n双方2026年5月以来送达的两份雾岫市月最低工资通知（2,200元/月与2,260元/月）均经同一联合发布渠道受理；在争议裁定作出前，两份来件同时作为竞争原句保留，本说明不替代裁定。\n本说明仅确认联合受理与联合签发事实，不涉及泽桥区小时口径。"
+    },
+    {
+      "id": "ruling-mist-monthly",
+      "kind": "ruling",
+      "authority": "雾岫市工资标准争议裁定组",
+      "published": "2026-08-20",
+      "received": "2026-08-21",
+      "effective": "2026-09-01",
+      "text": "雾岫市工资标准争议裁定组裁定\n经雾岫市人民政府授权，本组负责雾岫市辖区最低工资标准争议裁定。\n就雾岫市2026年6月1日起月最低工资标准争议，本裁定针对雾岫市人力资源和社会保障局通知所载2,200元/月候选：裁定以2,200元/月为执行标准，自2026年9月1日起生效。\n雾岫市工资协商联合会通知所载2,260元/月候选未被本裁定采纳，其原句与不同意见继续保留出处，供后续复核。"
+    },
+    {
+      "id": "ruling-mist-monthly-resend",
+      "kind": "ruling",
+      "authority": "雾岫市工资标准争议裁定组",
+      "published": "2026-08-20",
+      "received": "2026-09-05",
+      "effective": "2026-09-01",
+      "text": "雾岫市工资标准争议裁定组裁定\n经雾岫市人民政府授权，本组负责雾岫市辖区最低工资标准争议裁定。\n就雾岫市2026年6月1日起月最低工资标准争议，本裁定针对雾岫市人力资源和社会保障局通知所载2,200元/月候选：裁定以2,200元/月为执行标准，自2026年9月1日起生效。\n雾岫市工资协商联合会通知所载2,260元/月候选未被本裁定采纳，其原句与不同意见继续保留出处，供后续复核。"
+    },
+    {
+      "id": "relay-mist-monthly-opinion",
+      "kind": "relay",
+      "authority": "雾岫市资料收发组",
+      "published": "2026-06-12",
+      "received": "2026-06-12",
+      "text": "转告单\n雾岫市工资协商联合会一方转告雾岫市资料收发组的意见称：雾岫市月最低工资应按2,600元/月执行。\n该内容为一方转告另一方意见，不含裁定，资料组仅转存原文供参考。"
+    },
+    {
+      "id": "statement-agent-monthly",
+      "kind": "statement",
+      "authority": "泽桥办事组",
+      "published": "2026-07-02",
+      "received": "2026-07-03",
+      "text": "情况说明\n泽桥办事组说明：就雾岫市月最低工资标准，本组意见为2,350元/月。\n本组仅受泽桥区人力资源和社会保障局委托在泽桥区、2026年5月1日至2026年12月31日期间代为发布非全日制小时口径；上述月额意见不在受托范围之内，不具有裁定效力。"
+    },
+    {
+      "id": "notice-lake-hourly-agent",
+      "kind": "notice",
+      "authority": "泽桥办事组",
+      "published": "2026-04-25",
+      "received": "2026-04-26",
+      "area": "lake",
+      "text": "一、泽桥区自2026年5月1日起正式施行\n非全日制小时最低工资调整为23元/小时。"
+    },
+    {
+      "id": "notice-lake-hourly-principal",
+      "kind": "notice",
+      "authority": "泽桥区人力资源和社会保障局",
+      "published": "2026-04-26",
+      "received": "2026-04-27",
+      "area": "lake",
+      "text": "一、泽桥区自2026年5月1日起正式施行\n非全日制小时最低工资调整为24.50元/小时。"
+    },
+    {
+      "id": "grant-lake-hourly",
+      "kind": "authorization",
+      "authority": "泽桥区人力资源和社会保障局",
+      "published": "2026-04-28",
+      "received": "2026-04-29",
+      "area": "lake",
+      "text": "委托书\n兹委托泽桥办事组在泽桥区范围内，自2026年5月1日至2026年12月31日期间，代为发布非全日制小时最低工资口径。\n受托方在上述范围与期间内发布的小时标准，与委托方通知具有同等效力。\n本委托不及于月最低工资，受托方无权覆盖月额，亦不得就雾岫市月标准代为说明。"
+    },
+    {
+      "id": "withdraw-lake-grant",
+      "kind": "withdrawal",
+      "authority": "泽桥区人力资源和社会保障局",
+      "published": "2026-10-10",
+      "received": "2026-10-11",
+      "effective": "2026-11-01",
+      "area": "lake",
+      "text": "撤回委托通知\n自2026年11月1日起，撤回泽桥区人力资源和社会保障局对泽桥办事组关于泽桥区非全日制小时最低工资口径发布事项的委托。\n撤回后，泽桥办事组不再享有上述代为发布权限；本撤回不改变已发布标准的文本。"
+    },
+    {
+      "id": "ruling-lake-hourly-future",
+      "kind": "ruling",
+      "authority": "雾岫市工资标准争议裁定组",
+      "published": "2026-11-20",
+      "received": "2026-11-21",
+      "effective": "2026-12-20",
+      "text": "雾岫市工资标准争议裁定组裁定（待生效）\n经雾岫市人民政府授权，本组负责工资标准争议裁定。\n就泽桥区非全日制小时最低工资争议，本裁定针对泽桥区人力资源和社会保障局通知所载24.50元/小时候选，裁定以24.50元/小时为执行标准，自2026年12月20日起生效。\n泽桥办事组通知所载23元/小时候选的原句保留备查。"
+    },
+    {
+      "id": "notice-ridge-monthly",
+      "kind": "notice",
+      "authority": "风岭县人力资源和社会保障局",
+      "published": "2026-05-15",
+      "received": "2026-05-16",
+      "area": "ridge",
+      "text": "一、风岭县自2026年6月1日至2026年12月31日正式施行\n月最低工资调整为2,280元/月。"
+    }
+  ]
+}

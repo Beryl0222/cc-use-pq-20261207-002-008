@@ -10,7 +10,9 @@
     "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "start": "node dist/src/cli.js",
-    "acceptance": "node dist/tests/acceptance.js"
+    "acceptance": "node dist/tests/acceptance.js",
+    "acceptance:dispute": "npm run build && node dist/tests/dispute-acceptance.js",
+    "acceptance:all": "npm run acceptance && npm run acceptance:dispute"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

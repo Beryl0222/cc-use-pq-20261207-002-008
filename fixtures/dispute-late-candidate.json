@@ -1,0 +1,15 @@
+{
+  "edition": "dispute-demo-late-candidate",
+  "intakeDate": "2026-09-10",
+  "materials": [
+    {
+      "id": "notice-mist-monthly-c",
+      "kind": "notice",
+      "authority": "雾岫市新区管理办公室",
+      "published": "2026-09-08",
+      "received": "2026-09-10",
+      "area": "mist",
+      "text": "一、雾岫市自2026年9月15日起正式施行\n月最低工资调整为2,150元/月。"
+    }
+  ]
+}

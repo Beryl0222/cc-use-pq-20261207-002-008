@@ -11,6 +11,9 @@ import {inspectExtraction} from './extract/diagnostic.js';
 import {editionChanges} from './review/edition.js';
 import {score} from './quality/score.js';
 import {array,key,numeric,props,string} from './core/value.js';
+import {buildDisputeDesk,readDesk,ingestDispute} from './dispute/desk.js';
+import {disputeQueue,disputeShow,disputeHistory} from './dispute/report.js';
+import {disputeManifest,receiveDispute,confirmRuling,fileObjection} from './dispute/review.js';
 
 export const actions={
   extract:{files:['语料'],apply:([input]:unknown[])=>buildSnapshot(input)},
@@ -39,7 +42,17 @@ export const actions={
   gate:{files:['快照','人工标注','核验策略'],apply:([input,labels,policy]:unknown[])=>assessRelease(readSnapshot(input),labels,policy)},
   regression:{files:['快照','原人工标注','新人工标注','关注项'],apply:([input,left,right,samples]:unknown[])=>{
     return regression(readSnapshot(input),left,right,samples);
-  }}
+  }},
+  'dispute-build':{files:['争议材料包'],apply:([packet]:unknown[])=>buildDisputeDesk(packet)},
+  'dispute-ingest':{files:['争议核对台','增量材料包'],apply:([desk,packet]:unknown[])=>ingestDispute(readDesk(desk),packet)},
+  'dispute-queue':{files:['争议核对台'],apply:([desk]:unknown[])=>disputeQueue(readDesk(desk))},
+  'dispute-show':{files:['争议核对台','争议查询'],apply:([desk,query]:unknown[])=>disputeShow(readDesk(desk),query)},
+  'dispute-history':{files:['争议核对台','日期回查'],apply:([desk,query]:unknown[])=>disputeHistory(readDesk(desk),query)},
+  'dispute-caliber':{files:['争议核对台','案例'],apply:([desk,query]:unknown[])=>answer(readDesk(desk).snapshot,query)},
+  'dispute-manifest':{files:['争议核对台','交接筛选'],apply:([desk,selection]:unknown[])=>disputeManifest(readDesk(desk),selection)},
+  'dispute-receive':{files:['争议核对台','交接单','核对回单'],apply:([desk,sheet,returns]:unknown[])=>receiveDispute(readDesk(desk),sheet,returns)},
+  'dispute-confirm':{files:['争议核对台','确认声明'],apply:([desk,declaration]:unknown[])=>confirmRuling(readDesk(desk),declaration)},
+  'dispute-object':{files:['争议核对台','异议'],apply:([desk,objection]:unknown[])=>fileObjection(readDesk(desk),objection)}
 };
 
 export type Action=keyof typeof actions;
